@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visions of Education | Lesson Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .slide { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .slide.active { display: flex; flex-direction: column; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Brainstorming Web CSS */
+        .brainstorm-container { position: relative; width: 100%; max-width: 800px; height: 500px; margin: 0 auto; }
+        .center-node { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10; background: #1e3a8a; color: white; padding: 20px; border-radius: 15px; text-align: center; font-weight: bold; width: 280px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 4px solid #bfdbfe; }
+        .satellite-node { position: absolute; width: 180px; background: white; padding: 15px; border-radius: 10px; text-align: center; font-weight: 600; color: #334155; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 2px solid #e2e8f0; transition: transform 0.3s; cursor: pointer; }
+        .satellite-node:hover { transform: scale(1.05); border-color: #3b82f6; color: #1d4ed8; }
+        
+        .node-1 { top: 5%; left: 50%; transform: translateX(-50%); }
+        .node-2 { top: 35%; right: 5%; }
+        .node-3 { bottom: 10%; right: 20%; }
+        .node-4 { bottom: 10%; left: 20%; }
+        .node-5 { top: 35%; left: 5%; }
+
+        /* Timer CSS */
+        .timer-circle { width: 120px; height: 120px; border-radius: 50%; border: 8px solid #e2e8f0; border-top-color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: #1e293b; margin: 0 auto; transition: border-color 0.3s; }
+        .timer-active { animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .answer-reveal { opacity: 0; transform: scale(0.8); transition: all 0.4s ease; display: inline-block; }
+        .answer-reveal.show { opacity: 1; transform: scale(1); }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-900 text-white p-4 shadow-md flex justify-between items-center z-50">
+        <div class="font-bold text-xl tracking-wide"><i class="fas fa-graduation-cap mr-2"></i>Unit 8: Reimagining Education</div>
+        <div class="flex gap-2">
+            <button onclick="prevSlide()" class="px-4 py-2 bg-blue-800 hover:bg-blue-700 rounded transition"><i class="fas fa-chevron-left"></i> Prev</button>
+            <span id="slide-counter" class="px-4 py-2 font-semibold">1 / 6</span>
+            <button onclick="nextSlide()" class="px-4 py-2 bg-blue-800 hover:bg-blue-700 rounded transition">Next <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow p-6 flex items-center justify-center relative w-full max-w-6xl mx-auto">
+
+        <!-- SLIDE 1: The Opinion Spectrum (NEW WARM-UP) -->
+        <div class="slide active w-full" id="slide-1">
+            <div class="text-center mb-10">
+                <span class="bg-blue-100 text-blue-800 text-sm font-bold px-4 py-1.5 rounded-full shadow-sm uppercase tracking-wider">Warm-up Part 1</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mt-6 mb-4">The Opinion Spectrum</h1>
+                <p class="text-slate-500 text-lg">Where do you stand? Think about the statement below.</p>
+            </div>
+            
+            <div class="bg-white p-10 rounded-3xl shadow-xl border-l-8 border-blue-600 mb-12 transform transition hover:scale-[1.02]">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-700 text-center leading-tight">
+                    <i class="fas fa-quote-left text-blue-300 mr-3 text-2xl"></i>
+                    Traditional exams are the best way to measure intelligence.
+                    <i class="fas fa-quote-right text-blue-300 ml-3 text-2xl"></i>
+                </h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-emerald-600 text-white p-6 rounded-2xl shadow-md text-center flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-700 transition">
+                    <i class="fas fa-check-double text-3xl mb-2"></i>
+                    <span class="text-xl font-bold">Strongly Agree</span>
+                </div>
+                <div class="bg-emerald-400 text-white p-6 rounded-2xl shadow-md text-center flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-500 transition">
+                    <i class="fas fa-check text-3xl mb-2"></i>
+                    <span class="text-xl font-bold">Agree</span>
+                </div>
+                <div class="bg-orange-400 text-white p-6 rounded-2xl shadow-md text-center flex flex-col items-center justify-center cursor-pointer hover:bg-orange-500 transition">
+                    <i class="fas fa-times text-3xl mb-2"></i>
+                    <span class="text-xl font-bold">Disagree</span>
+                </div>
+                <div class="bg-red-600 text-white p-6 rounded-2xl shadow-md text-center flex flex-col items-center justify-center cursor-pointer hover:bg-red-700 transition">
+                    <i class="fas fa-ban text-3xl mb-2"></i>
+                    <span class="text-xl font-bold">Strongly Disagree</span>
+                </div>
+            </div>
+            <p class="text-center text-slate-400 mt-8 italic"><i class="fas fa-info-circle mr-2"></i>Prepare to justify your choice using expressions like: "I am inclined to believe that..."</p>
+        </div>
+
+        <!-- SLIDE 2: The Visual Hook -->
+        <div class="slide w-full" id="slide-2">
+            <div class="text-center mb-8">
+                <span class="bg-blue-100 text-blue-800 text-sm font-bold px-4 py-1.5 rounded-full shadow-sm uppercase tracking-wider">Warm-up Part 2</span>
+                <h1 class="text-4xl font-bold text-slate-800 mt-4 mb-2">The Visual Hook</h1>
+                <p class="text-slate-500 text-lg">Take 30 seconds to think. Which combination would you choose and why?</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-8 border-blue-500 text-center transform transition hover:-translate-y-2">
+                    <i class="fas fa-school text-5xl text-blue-500 mb-4"></i>
+                    <h2 class="text-2xl font-bold text-slate-700 mb-2">Option A</h2>
+                    <p class="text-lg font-semibold text-slate-600 bg-slate-100 py-2 rounded mb-2">Boarding School</p>
+                    <p class="text-sm text-slate-400">vs</p>
+                    <p class="text-lg font-semibold text-blue-600 bg-blue-50 py-2 rounded mt-2">Homeschooling</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-8 border-purple-500 text-center transform transition hover:-translate-y-2">
+                    <i class="fas fa-gavel text-5xl text-purple-500 mb-4"></i>
+                    <h2 class="text-2xl font-bold text-slate-700 mb-2">Option B</h2>
+                    <p class="text-lg font-semibold text-slate-600 bg-slate-100 py-2 rounded mb-2">Strict Rules</p>
+                    <p class="text-sm text-slate-400">vs</p>
+                    <p class="text-lg font-semibold text-purple-600 bg-purple-50 py-2 rounded mt-2">Complete Freedom</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-8 border-emerald-500 text-center transform transition hover:-translate-y-2">
+                    <i class="fas fa-file-alt text-5xl text-emerald-500 mb-4"></i>
+                    <h2 class="text-2xl font-bold text-slate-700 mb-2">Option C</h2>
+                    <p class="text-lg font-semibold text-slate-600 bg-slate-100 py-2 rounded mb-2">Standard Exams</p>
+                    <p class="text-sm text-slate-400">vs</p>
+                    <p class="text-lg font-semibold text-emerald-600 bg-emerald-50 py-2 rounded mt-2">No Grades</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Context Clues (IMPROVED WITH DEFINITIONS & REVEAL BUTTON) -->
+        <div class="slide w-full" id="slide-3">
+            <div class="flex justify-between items-end mb-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-800 mb-1">Expert Quotes (Context Clues)</h1>
+                    <p class="text-slate-500 text-md">Pair Work: Read the quotes and deduce the meaning of the bold words from the context below.</p>
+                </div>
+                <!-- The Teacher's Secret Reveal Button -->
+                <button onclick="revealDefinitions()" class="bg-slate-200 hover:bg-slate-300 text-slate-600 font-bold py-2 px-4 rounded shadow transition text-sm">
+                    <i class="fas fa-eye mr-1"></i> Reveal Answers
+                </button>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6 mb-6 border border-slate-200">
+                <ul class="space-y-4">
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0">1</span> 
+                        <p class="text-lg">"The new <strong class="text-blue-700">curriculum</strong> <span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-sm font-bold ml-1">= E</span> focuses less on ancient history and more on modern IT skills."</p>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0">2</span> 
+                        <p class="text-lg">"Maths and English are <strong class="text-blue-700">compulsory</strong> <span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-sm font-bold ml-1">= D</span>, but drama and art are optional subjects."</p>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0">3</span> 
+                        <p class="text-lg">"Instead of one stressful final exam, we evaluate students through <strong class="text-blue-700">continuous assessment</strong> <span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-sm font-bold ml-1">= C</span> throughout the year."</p>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0">4</span> 
+                        <p class="text-lg">"Memorizing dates without understanding why events happened is just <strong class="text-blue-700">rote learning</strong> <span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-sm font-bold ml-1">= A</span>."</p>
+                    </li>
+                    <li class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 font-bold w-8 h-8 rounded-full flex items-center justify-center shrink-0">5</span> 
+                        <p class="text-lg">"University <strong class="text-blue-700">tuition fees</strong> <span class="answer-reveal bg-green-100 text-green-800 px-2 py-0.5 rounded text-sm font-bold ml-1">= B</span> have become too expensive for many average-income families."</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Definitions Box -->
+            <div class="bg-slate-800 text-white rounded-xl shadow-lg p-6 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-blue-500"></div>
+                <h3 class="font-bold text-blue-300 mb-4 uppercase tracking-wider text-sm ml-4"><i class="fas fa-puzzle-piece mr-2"></i>Match the bold words with their correct definition:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 ml-4">
+                    <div class="flex items-center gap-3 bg-slate-700 p-3 rounded">
+                        <span class="font-bold text-yellow-400 text-xl w-6">A</span>
+                        <p class="text-sm">Learning by repetition, focusing on memorization rather than deep understanding.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-700 p-3 rounded">
+                        <span class="font-bold text-yellow-400 text-xl w-6">B</span>
+                        <p class="text-sm">The money you pay to be taught, especially at a college or university.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-700 p-3 rounded">
+                        <span class="font-bold text-yellow-400 text-xl w-6">C</span>
+                        <p class="text-sm">The evaluation of a student's progress throughout a course, rather than by a single exam.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-700 p-3 rounded">
+                        <span class="font-bold text-yellow-400 text-xl w-6">D</span>
+                        <p class="text-sm">Required by law or a rule; mandatory.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-700 p-3 rounded md:col-span-2 md:w-1/2 md:mx-auto">
+                        <span class="font-bold text-yellow-400 text-xl w-6">E</span>
+                        <p class="text-sm">The subjects comprising a course of study in a school or college.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Speaking Part 2 -->
+        <div class="slide w-full" id="slide-4">
+            <h1 class="text-4xl font-bold text-center text-slate-800 mb-2">Cambridge Part 2: Compare & Contrast</h1>
+            <p class="text-center text-slate-500 mb-6 text-lg">"Compare the photographs and say what the challenges are for the students."</p>
+
+            <div class="flex flex-col md:flex-row gap-8 items-center justify-center mb-8">
+                <!-- Image 1 Placeholder -->
+                <div class="relative group w-full md:w-2/5 aspect-video bg-slate-200 rounded-xl overflow-hidden shadow-lg border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Traditional Library Learning" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 bg-black bg-opacity-70 text-white px-4 py-2 rounded-tr-lg">Picture A</div>
+                </div>
+
+                <!-- Timer -->
+                <div class="w-full md:w-1/5 flex flex-col items-center">
+                    <div id="visual-timer" class="timer-circle shadow-inner bg-white relative">
+                        <span id="time-display">60</span>
+                    </div>
+                    <button onclick="startTimer()" class="mt-4 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full shadow-md transition-all active:scale-95">
+                        <i class="fas fa-play mr-2"></i> Start Twist
+                    </button>
+                    <p class="text-xs text-center mt-2 text-slate-500 font-bold uppercase tracking-wider">Change speaker at 30s!</p>
+                </div>
+
+                <!-- Image 2 Placeholder -->
+                <div class="relative group w-full md:w-2/5 aspect-video bg-slate-200 rounded-xl overflow-hidden shadow-lg border-4 border-white">
+                    <img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Practical/Online Learning" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 bg-black bg-opacity-70 text-white px-4 py-2 rounded-tr-lg">Picture B</div>
+                </div>
+            </div>
+            
+            <div class="flex justify-center gap-4 text-sm text-slate-600 font-semibold">
+                <span class="bg-blue-100 px-3 py-1 rounded">Whereas...</span>
+                <span class="bg-blue-100 px-3 py-1 rounded">On the other hand...</span>
+                <span class="bg-blue-100 px-3 py-1 rounded">Both pictures show...</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Speaking Part 3 (Brainstorming Web) -->
+        <div class="slide w-full h-full" id="slide-5">
+            <h1 class="text-3xl font-bold text-center text-slate-800 mb-2">Collaborative Task: Diamond Ranking</h1>
+            <p class="text-center text-slate-500 mb-6">Discuss with your partner and rank these elements from 1 (Most crucial) to 5.</p>
+
+            <div class="brainstorm-container">
+                <!-- Center Question -->
+                <div class="center-node">
+                    <i class="fas fa-lightbulb text-yellow-300 text-2xl mb-2"></i>
+                    <p>What are the most crucial elements for a modern, successful high school?</p>
+                </div>
+
+                <!-- Prompts -->
+                <div class="satellite-node node-1">Strict discipline & Rules</div>
+                <div class="satellite-node node-2">Inspiring & Empathetic Teachers</div>
+                <div class="satellite-node node-3">Modern Technology & AI</div>
+                <div class="satellite-node node-4">Free choice of subjects</div>
+                <div class="satellite-node node-5">No exams (Continuous Assessment)</div>
+                
+                <!-- SVG Lines connecting them -->
+                <svg class="absolute top-0 left-0 w-full h-full -z-10" style="pointer-events: none;">
+                    <line x1="50%" y1="50%" x2="50%" y2="15%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="50%" y1="50%" x2="85%" y2="40%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="50%" y1="50%" x2="80%" y2="85%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="50%" y1="50%" x2="20%" y2="85%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                    <line x1="50%" y1="50%" x2="15%" y2="40%" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,5"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: The Examiner Card -->
+        <div class="slide w-full" id="slide-6">
+            <h1 class="text-4xl font-bold text-center text-slate-800 mb-8">Peer Assessment: The Examiner Card</h1>
+            
+            <div class="max-w-2xl mx-auto bg-amber-50 border-2 border-amber-200 rounded-xl shadow-lg p-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-amber-400"></div>
+                <div class="flex justify-between items-end mb-6 border-b border-amber-200 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-amber-900">Official Examiner Card</h2>
+                        <p class="text-amber-700 italic">Candidate under evaluation: Your Partner</p>
+                    </div>
+                    <i class="fas fa-clipboard-check text-4xl text-amber-300"></i>
+                </div>
+                
+                <div class="space-y-4 text-lg text-slate-700">
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="w-6 h-6 text-amber-600 rounded focus:ring-amber-500">
+                        <span>Did they use at least two <strong>linking words</strong>? (e.g. <i>however, therefore</i>)</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="w-6 h-6 text-amber-600 rounded focus:ring-amber-500">
+                        <span>Did they <strong>ask for your opinion</strong>? (e.g. <i>What do you think?</i>)</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" class="w-6 h-6 text-amber-600 rounded focus:ring-amber-500">
+                        <span>Did they justify their <strong>Number 1</strong> choice logically?</span>
+                    </label>
+                </div>
+                
+                <div class="mt-8 bg-white p-4 rounded border border-amber-100">
+                    <p class="font-bold text-amber-900 mb-2">Vocabulary Check:</p>
+                    <p class="text-slate-600 text-sm">Write down one new vocabulary word (from our quotes) your partner managed to use:</p>
+                    <div class="border-b-2 border-dashed border-slate-300 h-8 mt-2 w-full"></div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center text-slate-500">
+                <p>Teacher's Desk: Delayed Error Correction Clinic coming next...</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+            document.getElementById('slide-counter').innerText = `${currentSlide} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) { currentSlide++; updateSlide(); }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) { currentSlide--; updateSlide(); }
+        }
+
+        // Logic to reveal answers on Context Clues slide
+        function revealDefinitions() {
+            const reveals = document.querySelectorAll('.answer-reveal');
+            reveals.forEach(el => el.classList.toggle('show'));
+        }
+
+        // Timer Logic for Slide 4
+        let timerInterval;
+        function startTimer() {
+            clearInterval(timerInterval);
+            let timeLeft = 60;
+            const display = document.getElementById('time-display');
+            const visualTimer = document.getElementById('visual-timer');
+            
+            visualTimer.classList.remove('border-top-color', '#ef4444');
+            visualTimer.style.borderTopColor = '#3b82f6'; // Blue initially
+            display.innerText = timeLeft;
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                display.innerText = timeLeft;
+                
+                // Switch speaker at 30 seconds
+                if(timeLeft === 30) {
+                    visualTimer.style.borderTopColor = '#ef4444'; // Turns Red
+                    
+                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioCtx.createOscillator();
+                    oscillator.type = 'bell';
+                    oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); 
+                    oscillator.connect(audioCtx.destination);
+                    oscillator.start();
+                    oscillator.stop(audioCtx.currentTime + 0.5);
+                }
+                
+                if(timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    display.innerText = "0";
+                    visualTimer.style.borderTopColor = '#10b981'; // Green at end
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
